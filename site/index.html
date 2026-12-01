@@ -21,10 +21,10 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="/styles.css?v=menu-padding" />
-    <script defer src="/navigation.js?v=steady-menus"></script>
+    <link rel="stylesheet" href="/styles.css?v=services-review" />
+    <script defer src="/navigation.js?v=current-year"></script>
     <script defer src="/page-navigation.js?v=1"></script>
-    <script defer src="/main.js?v=stable-services"></script>
+    <script defer src="/main.js?v=service-content"></script>
     <script defer src="/testimonial-feature.js?v=4"></script>
   </head>
   <body>
@@ -54,10 +54,7 @@
             <ul class="nav-submenu" id="nav-services" hidden>
               <li class="nav-panel-heading"><h2>Consulting services</h2></li>
               <li><a href="/core-capabilities/">Core Capabilities</a></li>
-              <li><a href="/procurement-operations/">Procurement &amp; Operations Transformation</a></li>
-              <li><a href="/human-capital-management/">Human Capital Management</a></li>
-              <li><a href="/economic-development-strategic-planning-performance/">Economic Development, Strategic Planning &amp; Performance</a></li>
-              <li><a href="/financial-management-cfo-services/">Financial Management &amp; CFO Services</a></li>
+              <!-- SERVICE_NAV -->
               <li><a href="/client-evaluations/">Client testimonials</a></li>
             </ul>
           </div>
@@ -324,7 +321,7 @@
         </div>
         <div class="services-content">
           <h2 id="services-heading">How we help clients</h2>
-          <p>Four service lines address what our clients need to solve. Three core capabilities guide how we deliver.</p>
+          <p>Our work covers procurement and operations, workforce decisions, economic development and planning, and financial management.</p>
           <div class="service-selector">
             <div class="service-options" role="tablist" aria-label="Consulting service lines" aria-orientation="vertical">
               <button role="tab" id="service-procurement-operations" aria-controls="service-detail"
@@ -339,7 +336,7 @@
             <div id="service-detail" class="service-detail" role="tabpanel"
               aria-labelledby="service-procurement-operations" aria-live="polite">
               <h3 id="service-name">Procurement &amp; Operations Transformation</h3>
-              <p id="service-description">We assess where you stand, quantify savings opportunities, and put policies, processes, and tools in place to improve purchasing and operations.</p>
+              <p id="service-description"><!-- SERVICE_INTRO:procurement-operations --></p>
               <a class="plain-link" id="service-link" href="/procurement-operations/">View service details</a>
             </div>
           </div>
@@ -503,7 +500,7 @@
           </div>
         </div>
         <div class="footer-last">
-          <span>© 2026 3N Consulting LLC</span>
+          <span>© <span data-copyright-year><!-- COPYRIGHT_YEAR --></span> 3N Consulting LLC. All rights reserved.</span>
           <a href="/disclaimers/">Disclaimers</a>
         </div>
       </div>

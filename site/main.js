@@ -217,24 +217,7 @@ new IntersectionObserver(
 playback.hidden = false;
 updatePlayback();
 
-const services = {
-  "procurement-operations": {
-    description: "We assess where you stand, quantify savings opportunities, and put policies, processes, and tools in place to improve purchasing and operations.",
-    path: "/procurement-operations/",
-  },
-  "human-capital-management": {
-    description: "We help public organizations understand their workforce, set fair and competitive pay, develop leaders, and support employees through change.",
-    path: "/human-capital-management/",
-  },
-  "economic-development-strategic-planning-performance": {
-    description: "We help agencies and institutions set priorities with stakeholders, turn those priorities into a plan, and measure whether it is working.",
-    path: "/economic-development-strategic-planning-performance/",
-  },
-  "financial-management-cfo-services": {
-    description: "We help finance leaders allocate shared revenue, justify costs, account for grant dollars, and improve finance and treasury operations.",
-    path: "/financial-management-cfo-services/",
-  },
-};
+const services = /* SERVICE_DATA */ {};
 const serviceDetail = document.querySelector("#service-detail");
 const serviceDescription = document.querySelector("#service-description");
 const serviceName = document.querySelector("#service-name");

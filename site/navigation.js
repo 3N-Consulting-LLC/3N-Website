@@ -1,3 +1,8 @@
+// Keep the legal notice current even between website builds.
+for (const year of document.querySelectorAll("[data-copyright-year]")) {
+  year.textContent = String(new Date().getFullYear());
+}
+
 const header = document.querySelector("#header");
 const menu = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#navigation");

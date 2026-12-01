@@ -94,6 +94,43 @@ function paperDetail(paper) {
   </div></section>`).join("\n")}`;
 }
 
+const services = JSON.parse(await readFile("content/services.json", "utf8"));
+const copyrightYear = String(new Date().getFullYear());
+
+function serviceOverview(service) {
+  const paragraphs = service.overview.map(text => `<p>${escape(text)}</p>`).join("");
+  return `<article class="service-overview">
+    <h3><a class="plain-link" href="${service.path}">${escape(service.name)}</a></h3>
+    <div class="service-overview-copy">${paragraphs}
+      <p><a class="plain-link" href="${service.path}#offerings">View all ${service.offerings.length} offerings</a></p>
+      <p class="service-evidence"><a href="${service.proofPath}">${escape(service.proofLabel)}</a></p>
+    </div>
+  </article>`;
+}
+
+function sharedContent(html) {
+  let result = html.replaceAll("<!-- COPYRIGHT_YEAR -->", copyrightYear);
+  result = result.replace("<!-- SERVICE_NAV -->", () => services.map(service =>
+    `<li><a href="${service.path}">${escape(service.name)}</a></li>`).join(""));
+  result = result.replace("<!-- SERVICE_OVERVIEW -->", () =>
+    `<section class="page-width practice-section" id="service-lines">
+      <h2>Our four service lines</h2>${services.map(serviceOverview).join("")}
+    </section>`);
+  for (const service of services) {
+    result = result.replaceAll(`<!-- SERVICE_INTRO:${service.id} -->`, escape(service.intro));
+    result = result.replace(`<!-- SERVICE_CONTEXT:${service.id} -->`, () =>
+      `<section class="page-width practice-section"><h2>${escape(service.contextHeading)}</h2>
+        <p class="service-context">${escape(service.context)}</p></section>`);
+    result = result.replace(`<!-- SERVICE_OFFERINGS:${service.id} -->`, () =>
+      `<section class="page-width practice-section" id="offerings"><h2>Our work in ${escape(service.name)}</h2>
+        <dl class="service-offerings">${service.offerings.map(offering =>
+          `<div><dt>${escape(offering.name)}</dt><dd>${escape(offering.description)}</dd></div>`
+        ).join("")}</dl>
+      </section>`);
+  }
+  return result;
+}
+
 const preview = process.env.CONTEXT !== "production";
 const robots = '    <meta name="robots" content="noindex,nofollow" />\n';
 const nav = papers.map((paper) => `<li><a href="${paper.path}">${escape(paper.title)}</a></li>`).join("");
@@ -104,17 +141,23 @@ for (const entry of await readdir("dist", { recursive: true })) {
   if (!entry.endsWith(".html")) continue;
   const path = join("dist", entry);
   const html = await readFile(path, "utf8");
-  await writeFile(path, (preview ? html : html.replace(robots, ""))
+  await writeFile(path, sharedContent(preview ? html : html.replace(robots, ""))
     .replace("<!-- PAPER_NAV -->", () => nav)
     .replace("<!-- PAPER_HOME -->", () => papers.map((paper) => paperCard(paper, false)).join("\n"))
     .replace("<!-- PAPER_LIBRARY -->", () => papers.map((paper) => paperCard(paper, true)).join("\n")));
 }
 
+const serviceData = Object.fromEntries(services.map(service => [
+  service.id, { description: service.intro, path: service.path }
+]));
+const homeScript = await readFile("dist/main.js", "utf8");
+await writeFile("dist/main.js", homeScript.replace("/* SERVICE_DATA */ {}", () => JSON.stringify(serviceData, null, 2)));
+
 const template = await readFile("scripts/white-paper.html", "utf8");
 for (const paper of papers) {
   const path = join("dist", paper.path, "index.html");
   await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, (preview ? template : template.replace(robots, ""))
+  await writeFile(path, sharedContent(preview ? template : template.replace(robots, ""))
     .replace("<!-- PAPER_NAV -->", () => nav)
     .replace("<!-- PAPER_TITLE -->", () => escape(paper.title))
     .replace("<!-- PAPER_DETAIL -->", () => paperDetail(paper)));

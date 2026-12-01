@@ -164,7 +164,7 @@ button:focus-visible {
 }
 .feature {
   height: 760px;
-  max-height: 1000px;
+  max-height: none;
   min-height: 650px;
   position: relative;
   background: var(--navy);
@@ -1380,7 +1380,7 @@ button:focus-visible {
     font-weight: 700;
   }
   .feature {
-    height: max(610px, calc(100svh - 26px));
+    height: max(610px, 100dvh);
     min-height: 0;
   }
   .feature-panel {
@@ -2827,3 +2827,29 @@ button:focus-visible {
 .services-client-feedback p { max-width: 60ch; color: var(--gray); line-height: 1.6; }
 .services-client-feedback a { flex: none; }
 @media (max-width: 680px) { .services-client-feedback { flex-direction: column; align-items: flex-start; gap: 16px; } }
+
+
+/* Service introductions lead to the complete offerings on each practice page. */
+.service-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  gap: clamp(24px, 6vw, 84px);
+  padding-block: 36px;
+  border-bottom: 1px solid var(--line);
+}
+.service-overview:first-of-type { margin-top: 16px; }
+.service-overview h3 { color: var(--blue); font-size: var(--type-card-title); font-weight: 500; line-height: 1.35; }
+.service-overview-copy p { color: var(--gray); line-height: 1.7; margin-bottom: 16px; }
+.service-overview-copy .service-evidence { margin-top: 24px; font-size: 15px; }
+.service-overview a { text-underline-offset: 4px; }
+.service-context { max-width: 76ch; color: var(--gray); line-height: 1.7; margin-top: 20px; }
+.service-offerings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 24px; }
+.service-offerings > div { padding-block: 22px; border-top: 1px solid var(--line); }
+.service-offerings dt { font-size: var(--type-card-title); color: var(--blue); font-weight: 500; line-height: 1.35; margin-bottom: 10px; }
+.service-offerings dd { margin: 0; color: var(--gray); line-height: 1.65; }
+.feature { height: 100vh; height: 100dvh; max-height: none; min-height: 610px; }
+@media (max-width: 680px) {
+  .service-overview, .service-offerings { grid-template-columns: minmax(0, 1fr); }
+  .service-overview { gap: 16px; padding-block: 28px; }
+}
+.service-overview h3 a { font: inherit; color: inherit; }

@@ -9,13 +9,32 @@ const pages = readdirSync(root, { recursive: true }).filter((path) => path.endsW
 
 for (const page of pages) {
   const html = readFileSync(join(root, page), "utf8");
-  assert.doesNotMatch(html, /ethanwu\.me|\/3nconsulting\/|<!-- PAPER_/, page);
+  assert.doesNotMatch(html, /ethanwu\.me|\/3nconsulting\/|<!-- (?:PAPER_|SERVICE_|COPYRIGHT_YEAR)/, page);
   for (const [, reference] of html.matchAll(/\b(?:href|src|poster)=["']([^"'\s]+)["']/g)) {
     if (!reference.startsWith("/") || reference.startsWith("//")) continue;
     const { pathname } = new URL(reference, origin);
     const path = join(root, decodeURIComponent(pathname));
     assert.ok(pathname.endsWith("/") ? existsSync(join(path, "index.html")) : existsSync(path),
       `${page}: missing ${reference}`);
+  }
+}
+
+const services = JSON.parse(readFileSync("content/services.json", "utf8"));
+const escape = text => text.replaceAll("&", "&amp;");
+const copyright = `© <span data-copyright-year>${new Date().getFullYear()}</span> 3N Consulting LLC. All rights reserved.`;
+for (const page of pages) {
+  const html = readFileSync(join(root, page), "utf8");
+  assert.ok(html.includes(copyright), `${page}: missing current copyright notice`);
+  for (const service of services) {
+    assert.ok(html.includes(`href="${service.path}"`), `${page}: missing service navigation`);
+  }
+}
+for (const service of services) {
+  const page = readFileSync(join(root, service.id, "index.html"), "utf8");
+  assert.ok(page.includes(`<h1>${escape(service.name)}</h1>`));
+  assert.equal((page.match(/<dt>/g) ?? []).length, service.offerings.length);
+  for (const offering of service.offerings) {
+    assert.ok(page.includes(`<dt>${escape(offering.name)}</dt>`), `Missing offering: ${offering.name}`);
   }
 }
 
