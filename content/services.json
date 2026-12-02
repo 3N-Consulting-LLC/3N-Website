@@ -1,11 +1,11 @@
 [
   {
-    "intro": "Purchasing decisions are often spread across departments, with different rules, suppliers, and approval processes. We review procurement and day-to-day operations together, identify avoidable costs, and help teams put revised policies and processes into practice.",
+    "intro": "Improve purchasing and operations, from spend analysis and procurement policy to the systems and people doing the work.",
     "overview": [
       "When departments buy independently, leaders can struggle to see total spending or negotiate with suppliers. Manual approvals and outdated policies add delays and make compliance harder to manage.",
       "3N reviews spending, staffing, policies, and systems to establish where changes would make a difference. The work can include a new procurement operating model, revised approval and contract processes, technology adoption, and a plan for reducing costs."
     ],
-    "contextHeading": "When purchasing becomes difficult to manage",
+    "contextHeading": "Procurement and operating performance",
     "context": "An organization can spend millions each year without a consistent view of its suppliers, contracts, or purchasing activity. Separate departmental processes make it harder to use buying power, enforce policy, and track approvals. We work with procurement leaders and the departments they support to understand those constraints before recommending changes.",
     "proofPath": "/o-ram-case-study/",
     "proofLabel": "How a college identified potential procurement savings",
@@ -37,15 +37,16 @@
         "name": "Lean operations improvement",
         "description": "Remove unnecessary steps so teams can handle more work with existing staff."
       }
-    ]
+    ],
+    "summary": "Improve purchasing, control costs, and simplify the work behind everyday operations."
   },
   {
-    "intro": "Pay, staffing, leadership, and HR processes affect an organization’s ability to do its work. We help employers assess these needs, develop compensation and classification frameworks, and support managers and staff through changes.",
+    "intro": "Build the compensation, leadership, and HR practices your organization needs to support its people.",
     "overview": [
       "Workforce decisions have consequences for budgets, service delivery, and the people doing the work. A pay study may reveal inconsistent classifications. A reorganization may call for different skills, clearer responsibilities, or support for new managers.",
       "Our work covers workforce assessments, compensation studies, executive pay frameworks, management development, HR operations, and change management. We use employee and stakeholder input alongside market and organizational data to inform recommendations."
     ],
-    "contextHeading": "Making decisions about people and pay",
+    "contextHeading": "People, pay, and organizational performance",
     "context": "Vacancies, turnover, and compensation concerns often point to several connected issues. Job descriptions may no longer reflect the work, pay may have fallen behind the market, or managers may need support with new responsibilities. Our assessments help employers distinguish those issues and decide what to address first.",
     "proofPath": "/human-capital-management/#representative-work",
     "proofLabel": "See our compensation and organizational assessment experience",
@@ -77,15 +78,16 @@
         "name": "Change management",
         "description": "Plan stakeholder engagement, communication, and adoption for major transitions."
       }
-    ]
+    ],
+    "summary": "Make informed decisions about pay, organizational structure, leadership, and the employee experience."
   },
   {
-    "intro": "Economic development and organizational plans need to reflect local conditions and the people affected by them. We combine research, stakeholder engagement, and performance analysis to help leaders set priorities, assign responsibility, and track progress.",
+    "intro": "Connect economic development and strategic priorities with the plans, measures, and accountability needed to deliver them.",
     "overview": [
       "Regional development, statewide planning, and program performance involve decisions that reach across organizations. Leaders need to understand local conditions, hear competing priorities, and agree on what progress should look like.",
       "3N assesses innovation ecosystems and peer programs, develops strategic plans, and facilitates stakeholder discussions. We also build the measures, dashboards, and evaluation methods that help leaders review results and adjust their plans."
     ],
-    "contextHeading": "Connecting priorities to budgets and delivery",
+    "contextHeading": "From strategic priorities to delivery",
     "context": "A plan can have broad support and still leave difficult questions unanswered. Who owns each action? How will it be funded? What evidence will show progress? We work through these questions with agencies, education systems, local governments, and workforce organizations, using research and stakeholder input to make choices explicit.",
     "proofPath": "/data-silos/",
     "proofLabel": "How Maryland brought educator workforce data together",
@@ -121,15 +123,16 @@
         "name": "Benchmarking",
         "description": "Compare performance with peers to set defensible targets."
       }
-    ]
+    ],
+    "summary": "Develop economic and organizational plans grounded in research, stakeholder priorities, and measurable progress."
   },
   {
-    "intro": "Finance leaders need to explain what services cost, how revenue should be allocated, and whether funds are being managed properly. We support those decisions through fiscal studies, cost analysis, grants management, budgeting, and improvements to finance operations.",
+    "intro": "Bring a defensible financial analysis to decisions about costs, revenue, grants, and investment.",
     "overview": [
       "Questions about shared revenue, grant funding, and the cost of public services need an analysis that others can examine. The underlying records may sit across departments, jurisdictions, or systems, each using different assumptions.",
       "We reconcile financial and operating data, explain how costs are attributed, and test the effects of different budget or revenue-sharing options. We also help finance teams improve controls, grant processes, reporting, and the systems that support their work."
     ],
-    "contextHeading": "Financial decisions that need a clear explanation",
+    "contextHeading": "Financial analysis and operational oversight",
     "context": "A revenue-sharing agreement depends on understanding who provides each service and who bears the cost. Grant programs need records and controls that meet funding requirements. Treasury and finance offices also need processes that can keep up with their workload. Our work brings the financial records and operating evidence together so leaders can explain their decisions.",
     "proofPath": "/cloud-based-future/",
     "proofLabel": "How a state treasury planned its technology and operating model",
@@ -161,6 +164,7 @@
         "name": "Budget and scenario modeling",
         "description": "Show the fiscal consequences of each option before leaders commit."
       }
-    ]
+    ],
+    "summary": "Understand costs, manage funding, and strengthen the financial processes behind public and business decisions."
   }
 ]

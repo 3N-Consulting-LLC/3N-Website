@@ -98,13 +98,9 @@ const services = JSON.parse(await readFile("content/services.json", "utf8"));
 const copyrightYear = String(new Date().getFullYear());
 
 function serviceOverview(service) {
-  const paragraphs = service.overview.map(text => `<p>${escape(text)}</p>`).join("");
   return `<article class="service-overview">
-    <h3><a class="plain-link" href="${service.path}">${escape(service.name)}</a></h3>
-    <div class="service-overview-copy">${paragraphs}
-      <p><a class="plain-link" href="${service.path}#offerings">View all ${service.offerings.length} offerings</a></p>
-      <p class="service-evidence"><a href="${service.proofPath}">${escape(service.proofLabel)}</a></p>
-    </div>
+    <h3><a href="${service.path}">${escape(service.name)}</a></h3>
+    <p>${escape(service.summary)}</p>
   </article>`;
 }
 
@@ -114,15 +110,15 @@ function sharedContent(html) {
     `<li><a href="${service.path}">${escape(service.name)}</a></li>`).join(""));
   result = result.replace("<!-- SERVICE_OVERVIEW -->", () =>
     `<section class="page-width practice-section" id="service-lines">
-      <h2>Our four service lines</h2>${services.map(serviceOverview).join("")}
+      <h2 class="editorial-heading">How we help</h2><div class="service-overview-grid">${services.map(serviceOverview).join("")}</div>
     </section>`);
   for (const service of services) {
     result = result.replaceAll(`<!-- SERVICE_INTRO:${service.id} -->`, escape(service.intro));
     result = result.replace(`<!-- SERVICE_CONTEXT:${service.id} -->`, () =>
-      `<section class="page-width practice-section"><h2>${escape(service.contextHeading)}</h2>
-        <p class="service-context">${escape(service.context)}</p></section>`);
+      `<section class="page-width practice-section service-introduction"><h2>${escape(service.contextHeading)}</h2>
+        <div>${service.overview.map(text => `<p>${escape(text)}</p>`).join("")}</div></section>`);
     result = result.replace(`<!-- SERVICE_OFFERINGS:${service.id} -->`, () =>
-      `<section class="page-width practice-section" id="offerings"><h2>Our work in ${escape(service.name)}</h2>
+      `<section class="page-width practice-section" id="offerings"><h2 class="editorial-heading">How we help</h2>
         <dl class="service-offerings">${service.offerings.map(offering =>
           `<div><dt>${escape(offering.name)}</dt><dd>${escape(offering.description)}</dd></div>`
         ).join("")}</dl>
