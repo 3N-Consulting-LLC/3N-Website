@@ -1,4 +1,5 @@
 node_modules/
 dist/
+/3N-Website/
 .netlify/
 .env*
