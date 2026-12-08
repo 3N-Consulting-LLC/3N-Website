@@ -2300,6 +2300,34 @@ button:focus-visible {
   display: block;
 }
 
+.directory-hiring {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  aspect-ratio: 1;
+  padding: 16px;
+  background: var(--blue);
+  color: white;
+  text-align: center;
+  text-decoration: none;
+}
+
+.directory-hiring h3 {
+  color: inherit;
+  font-size: clamp(20px, 3vw, 32px);
+  line-height: 1.15;
+}
+
+.directory-hiring:hover > span,
+.directory-hiring:focus-visible > span {
+  text-decoration: underline;
+}
+
+.directory-hiring:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -5px;
+}
+
 .directory-profile img {
   width: 100%;
   height: auto;
@@ -2688,7 +2716,6 @@ button:focus-visible {
 }
 
 /* Consistent head-and-shoulders framing without altering the original faces. */
-.portrait-ethan-wu > img { transform: translateY(-12%) scale(1.4); transform-origin: center top; }
 .portrait-patti-chapman > img,
 .portrait-vicki-schultes > img { transform: translateY(5%); }
 .portrait-dhatri-mulpuri > img { transform: scale(1.08); }
